@@ -4,11 +4,11 @@
 \begin{circuitikz}
 \ctikzset{resistors/scale=0.8,capacitors/scale=0.8}
 % Referencia: fotografia de placa 1. R41A y R41B en serie a tierra.
-\draw (0,3) node[left]{$v_{i,\mathrm{PA}}$} to[C,l=$C_1$,o-*] (2.5,3) coordinate(A)
+\draw (0,3) node[left]{$v_{i}$} to[C,l=$C_1$,o-*] (2.5,3) coordinate(A)
     to[C,l=$C_2$,-*] (5,3) coordinate(B)
     -- (6,3) node[op amp,noinv input up,anchor=+](OA){IC2};
 \draw (OA.out) -- (9.5,0 |- OA.out) coordinate(O)
-    to[short,*-o] (10.5,0 |- OA.out) node[right]{$v_{o,\mathrm{PA}}$};
+    to[short,*-o] (10.5,0 |- OA.out) node[right]{$v_{o}$};
 \draw (A) -- (2.5,5.4) to[R,l=$R_{40}$] (9.5,5.4) -- (O);
 \draw (B) to[R,l_=$R_{41A}$] (5,0.5)
     to[R,l_=$R_{41B}$] (5,-2) node[ground]{};
