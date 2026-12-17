@@ -534,6 +534,12 @@
 ## T6_high_pass
 ![T6_high_pass](T6_high_pass.png "T6_high_pass")
 
+## T6_high_pass_2
+![T6_high_pass_2](T6_high_pass_2.png "T6_high_pass_2")
+
+## T6_low_pass
+![T6_low_pass](T6_low_pass.png "T6_low_pass")
+
 ## T7a
 ![T7a](T7a.png "T7a")
 

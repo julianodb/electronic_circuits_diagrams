@@ -1,0 +1,20 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[RPvoltages]{circuitikz}
+\begin{document}
+\begin{circuitikz}
+\ctikzset{resistors/scale=0.8,capacitors/scale=0.8}
+% Referencia: fotografia de placa 1. C3A y C3B en paralelo.
+\draw (0,3) node[left]{$v_{i}$} to[R,l=$R_{42}$,o-*] (2.5,3) coordinate(A)
+    to[R,l=$R_{43}$,-*] (5,3) coordinate(B)
+    -- (6,3) node[op amp,noinv input up,anchor=+](OA){IC3};
+\draw (OA.out) -- (9.5,0 |- OA.out) coordinate(O)
+    to[short,*-o] (10.5,0 |- OA.out) node[right]{$v_{o}$};
+\draw (A) -- (2.5,6.6) to[C,l=$C_{3B}$] (9.5,6.6) -- (O);
+\draw (2.5,5.1) to[C,l=$C_{3A}$,*-*] (9.5,5.1);
+\draw (B) to[C,l_=$C_4$] (5,0) node[ground]{};
+\draw (OA.-) -- ++(-0.4,0) |- (7,-0.6) -- (9.5,-0.6) -- (O);
+\draw (OA.up) -- ++(0,0.35) node[vcc]{$V_{CC}$};
+\draw (OA.down) -- ++(0,-0.2) coordinate(VEE) node[vee]{};
+\node[right] at (VEE) {$V_{EE}$};
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[RPvoltages]{circuitikz}
+\begin{document}
+\begin{circuitikz}
+\ctikzset{resistors/scale=0.8,capacitors/scale=0.8}
+% Referencia: fotografia de placa 1. R41A y R41B en serie a tierra.
+\draw (0,3) node[left]{$v_{i,\mathrm{PA}}$} to[C,l=$C_1$,o-*] (2.5,3) coordinate(A)
+    to[C,l=$C_2$,-*] (5,3) coordinate(B)
+    -- (6,3) node[op amp,noinv input up,anchor=+](OA){IC2};
+\draw (OA.out) -- (9.5,0 |- OA.out) coordinate(O)
+    to[short,*-o] (10.5,0 |- OA.out) node[right]{$v_{o,\mathrm{PA}}$};
+\draw (A) -- (2.5,5.4) to[R,l=$R_{40}$] (9.5,5.4) -- (O);
+\draw (B) to[R,l_=$R_{41A}$] (5,0.5)
+    to[R,l_=$R_{41B}$] (5,-2) node[ground]{};
+\draw (OA.-) -- ++(-0.4,0) |- (7,-0.6) -- (9.5,-0.6) -- (O);
+\draw (OA.up) -- ++(0,0.35) node[vcc]{$V_{CC}$};
+\draw (OA.down) -- ++(0,-0.2) coordinate(VEE) node[vee]{};
+\node[right] at (VEE) {$V_{EE}$};
+\end{circuitikz}
+\end{document}
